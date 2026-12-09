@@ -25,10 +25,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   scroll-behavior: smooth;
-  background:
-    radial-gradient(ellipse at top left, rgba(155,220,200,0.3), transparent 55%),
-    radial-gradient(ellipse at bottom right, rgba(219,230,148,0.3), transparent 55%),
-    #DCEAD5;
+  /* ページの外側（スマホで端まで引っぱった時や、下のアドレスバーの裏）はフッターと同じ色にする。
+     ページ本体の背景は body 側で塗っているので、普段の見た目は変わらない */
+  background: #144650;
   min-height: 100%;
 }
 body {
@@ -536,43 +535,38 @@ button { background: none; border: none; cursor: pointer; }
   white-space: nowrap;
 }
 .h1--teal  { color: var(--teal-mid); font-weight: 600; font-size: clamp(20px, 6vw, 24px); }
-/* 導入キャンペーンの見出し：深い青緑の札に金の文字（明るい背景でも読めるように）。光がゆっくり流れ、両脇に星 */
+/* 導入キャンペーンの見出し：バナーの「導入キャンペーン」と同じ、両端を切り欠いた金のリボン（大きめ）。光がゆっくり流れる */
 .h1--campaign {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 10px;
   width: fit-content;
-  margin: 0 auto 36px;
-  padding: 6px 18px;
-  background: linear-gradient(160deg, #2A7C88 0%, #1B5A66 55%, #144650 100%);
-  border: 1px solid rgba(214, 182, 110, 0.9);
-  border-radius: 6px;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.6),
-    0 0 0 5px rgba(201, 162, 79, 0.6),
-    0 10px 24px rgba(20, 70, 80, 0.25);
+  /* 狭い画面で本文の幅より少し広くなっても、画面の真ん中にそろえる */
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 0 36px;
+  padding: 7px clamp(28px, 8.5vw, 34px) 8px;
+  background: linear-gradient(100deg, #A27B44 0%, #C29E66 25%, #DFC28A 45%, #C29E66 62%, #A27B44 100%);
+  background-size: 250% 100%;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+  animation: goldShine 6s ease-in-out infinite;
 }
 .h1--campaign span {
   font-weight: 700;
-  font-size: clamp(23px, 6.9vw, 28px);
+  font-size: clamp(22px, 6.6vw, 27px);
   line-height: 1.5;
-  letter-spacing: 0.08em;
-  background: linear-gradient(100deg, #C9A24F 0%, #F2D88E 20%, #FFF6D6 40%, #E8C770 55%, #C9A24F 75%, #F2D88E 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
-  animation: goldShine 6s ease-in-out infinite;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-shadow: 0 1px 2px rgba(95, 65, 25, 0.6), 0 0 1px rgba(95, 65, 25, 0.5);
 }
 .h1--campaign::before,
 .h1--campaign::after {
   content: '✦';
-  font-size: 12px;
-  color: #F0D58E;
-  text-shadow: 0 0 8px rgba(246, 227, 166, 0.9);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 0 6px rgba(255, 246, 214, 0.9);
 }
 @keyframes goldShine {
   0%, 100% { background-position: 100% 0; }
@@ -1776,7 +1770,7 @@ button { background: none; border: none; cursor: pointer; }
 .full-img.reveal-item.is-in .photo-badge { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .h1--campaign span { animation: none; }
+  .h1--campaign { animation: none; }
   [data-reveal],
   .reveal-item,
   .full-img.reveal-item img,
