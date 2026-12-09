@@ -1779,7 +1779,7 @@ button { background: none; border: none; cursor: pointer; }
 .full-img.reveal-item.is-in .photo-badge { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .h1--campaign { animation: none; }
+  .h1--campaign, .pc-camp__ribbon { animation: none; }
   [data-reveal],
   .reveal-item,
   .full-img.reveal-item img,
@@ -1789,4 +1789,165 @@ button { background: none; border: none; cursor: pointer; }
     transition: none;
   }
   .hero__bg { animation: none; }
+}
+
+/* ============ PC の左右（画面が広いときだけ）：ロゴと機械／キャンペーンとお問い合わせ ============ */
+.pc-side { display: none; }
+@media (min-width: 1100px) {
+  .pc-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    top: 50%;
+    width: 260px;
+    text-align: center;
+    z-index: 1;
+  }
+  /* 左右の余白の真ん中に置く */
+  .pc-side--left  { left:  calc((100vw - 480px) / 4); transform: translate(-50%, -50%); }
+  .pc-side--right { right: calc((100vw - 480px) / 4); transform: translate(50%, -50%); }
+  .pc-side__pre {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--teal-deep);
+    margin-bottom: 10px;
+  }
+  .pc-side__logo {
+    display: block;
+    width: 150px;
+    aspect-ratio: 188 / 96;
+    background: var(--teal-deep);
+    -webkit-mask: url('assets/img/logo_lumi_fv.svg') center / contain no-repeat;
+    mask: url('assets/img/logo_lumi_fv.svg') center / contain no-repeat;
+  }
+  .pc-side__sub {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--teal-deepest);
+    margin-top: 10px;
+  }
+  .pc-side__device {
+    width: auto;
+    height: min(300px, 36vh);
+    margin-top: 22px;
+    filter: drop-shadow(0 14px 22px rgba(20, 70, 80, 0.18));
+  }
+  /* 右：深い青緑のカードに金と白で、キャンペーンをはっきり見せる */
+  .pc-camp {
+    position: relative;
+    width: 280px;
+    padding: 30px 22px 22px;
+    border-radius: 18px;
+    color: var(--white);
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(200,235,215,0.35), transparent 55%),
+      linear-gradient(160deg, #2A7C88 0%, #1B5A66 55%, #144650 100%);
+    border: 1px solid rgba(214, 182, 110, 0.7);
+    box-shadow: 0 0 0 5px rgba(255,255,255,0.55), 0 0 0 6px rgba(201,162,79,0.45), 0 18px 36px rgba(20,70,80,0.25);
+  }
+  .pc-camp__ribbon {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 5px 24px 5px 25px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(95, 65, 25, .55);
+    background: linear-gradient(100deg, #A27B44 0%, #C29E66 25%, #DFC28A 45%, #C29E66 62%, #A27B44 100%);
+    background-size: 250% 100%;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%);
+    animation: goldShine 6s ease-in-out infinite;
+  }
+  .pc-camp__big {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .pc-camp__note {
+    /* 「導入サロン募集中」とひとかたまりに見えるよう、すぐ下に寄せる */
+    margin-top: 2px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: #F0D58E;
+  }
+  .pc-camp__note strong { font-weight: inherit; }
+  .pc-camp__list {
+    list-style: none;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(240, 213, 142, 0.35);
+    text-align: left;
+  }
+  .pc-camp__list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 2px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .pc-camp__list em {
+    margin-left: auto;
+    font-style: normal;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 15px;
+    color: #F0D58E;
+  }
+  .pc-camp__num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding-bottom: 2px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C9A04A 0%, #A67C2A 55%, #8C651C 100%);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .pc-camp__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    padding: 14px 10px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    transition: transform .2s;
+  }
+  .pc-camp__btn:hover { transform: translateY(-1px); }
+  .pc-camp__link {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.85);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(255,255,255,0.4);
+  }
 }
