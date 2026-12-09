@@ -30,6 +30,15 @@ html {
   background: #144650;
   min-height: 100%;
 }
+/* PC など、ページの列（幅480px）より画面が広いときは、左右の余白を元の明るい色に戻す */
+@media (min-width: 481px) {
+  html {
+    background:
+      radial-gradient(ellipse at top left, rgba(155,220,200,0.3), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(219,230,148,0.3), transparent 55%),
+      #DCEAD5;
+  }
+}
 body {
   font-family: var(--sans);
   color: var(--ink);
