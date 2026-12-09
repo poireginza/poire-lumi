@@ -233,10 +233,10 @@ button { background: none; border: none; cursor: pointer; }
   flex: 1;
   padding: 18px 12px;
   text-align: center;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 600;
   font-size: 15px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   border-radius: 999px;
   overflow: hidden;
   transition: transform 0.2s, box-shadow 0.2s;
@@ -259,7 +259,7 @@ button { background: none; border: none; cursor: pointer; }
 /* ボタン色は2パターンのみ：A=お問い合わせ系（ライム） / B=詳細・案内系（ティール） */
 .btn-a {
   background: linear-gradient(to bottom, #E4EBA8 0%, #D5E088 50%, #BFCD6E 100%);
-  color: var(--ink);
+  color: var(--teal-deep);
   border: 1px solid rgba(140,160,80,0.35);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.6),
@@ -666,7 +666,8 @@ button { background: none; border: none; cursor: pointer; }
   font-weight: 600;
   font-size: clamp(23px, 7.8vw, 37px);
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
+  font-feature-settings: "palt";
 }
 .why-card__name sup { font-size: 0.45em; vertical-align: super; letter-spacing: 0; }
 @media (max-width: 340px) {
@@ -693,8 +694,8 @@ button { background: none; border: none; cursor: pointer; }
 .photo-badge {
   --b: clamp(120px, 34vw, 140px); /* バッジの直径。中の文字はこれに比例して大きくなる */
   position: absolute;
-  top: 30px;
-  left: 24px;
+  top: 52px;
+  left: 40px;
   z-index: 2;
   width: var(--b);
   aspect-ratio: 1;
@@ -746,15 +747,16 @@ button { background: none; border: none; cursor: pointer; }
   background: var(--white);
   border-radius: 16px;
   padding: 24px 18px 22px;
-  text-align: left;
+  text-align: center;
   position: relative;
   overflow: hidden;
   box-shadow: 0 8px 22px rgba(34,109,124,0.09);
 }
 .feat-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(10px, 3.4vw, 14px);
+  gap: 12px;
 }
 .feat-num small {
   font-size: 11px;
@@ -798,12 +800,13 @@ button { background: none; border: none; cursor: pointer; }
 .feat-title {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 4px;
   min-width: 0;
   font-weight: inherit;
 }
 .feat-key {
-  align-self: flex-start;
+  align-self: center;
   font-family: var(--sans);
   font-weight: 600;
   font-size: clamp(15px, 5.4vw, 22px);
@@ -834,6 +837,7 @@ button { background: none; border: none; cursor: pointer; }
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--warm-bg-d);
+  text-wrap: balance;
 }
 
 /* ============ Tech panel ============ */
@@ -939,7 +943,7 @@ button { background: none; border: none; cursor: pointer; }
   background: var(--white);
   border-radius: 16px;
   overflow: hidden;
-  text-align: left;
+  text-align: center;
   box-shadow: 0 8px 22px rgba(34,109,124,0.09);
 }
 .salon-photos {
@@ -961,6 +965,7 @@ button { background: none; border: none; cursor: pointer; }
 .salon-card__area {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-family: var(--sans);
   font-weight: 600;
@@ -969,7 +974,8 @@ button { background: none; border: none; cursor: pointer; }
   line-height: 1.6;
   color: var(--teal-deep);
 }
-.salon-card__area::before {
+.salon-card__area::before,
+.salon-card__area::after {
   content: '';
   width: 18px;
   height: 1px;
@@ -1014,6 +1020,7 @@ button { background: none; border: none; cursor: pointer; }
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   margin-top: 6px;
+  text-wrap: balance;
 }
 .salon-card__addr {
   margin-top: 16px;
@@ -1152,10 +1159,10 @@ button { background: none; border: none; cursor: pointer; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 600;
   font-size: clamp(14px, 4.1vw, 16px);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: inherit;
 }
 /* 矢印は文字ではなく図形で描き、行の上下中央に置く */
@@ -1577,10 +1584,10 @@ button { background: none; border: none; cursor: pointer; }
   flex: none;
   padding: 10px 10px;
   border-radius: 999px;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 600;
   font-size: clamp(11px, 3.3vw, 13px);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   line-height: 1.4;
   white-space: nowrap;
 }
